@@ -24,10 +24,10 @@ We want to be able to accomplish multiple goals with this metadata project:
 - I've labeled the choices in the Volume menu to reflect both the number and year of each volume. That's not possible with the Issue menu, considering our irregular publication history, so please be attentive there to which issue you assign the article to.
 - A note on URL: when you create a new post in WordPress, it isn't assigned a permalink until its initial publication to the web. I've chosen to make Full-text URL a link selection box, rather than a text field, to ensure that there aren't any typos in transposing URLs into the box. But this means that in order for a new article's link to show up in the box, you'll need to first publish it to the website, then come back to the Bibliographic Metadata menu, choose the (new) link, and update the post.
 
-## Metadata Outputs
+### Metadata Outputs
 Once all this metadata has been input into WordPress, publish the article to the web as usual. Readers of the site won't notice any of this information; it's stored alongside the articles themselves, but we're not presenting it visually anywhere on the site. Rather, this information is collected in two places, each to serve different tasks for us: the HTML header tags of each article (for Google Scholar), and an XML feed of each issue's contents (for indexing purposes).
 
-### Google Scholar
+#### Google Scholar
 The primary impediment to achieving visibility in Google Scholar results is that we have not been publishing articles in a way that is machine-readable. Our metadata has been optimized for social sharing – it complies with the format Facebook and Twitter expect - but it does not "read" to a parser like that used by Google Scholar. To solve that problem, I've edited the way our site handles metadata so that this information now displays in the site headers (the data that browsers load but that isn't displayed to the reader). Specifically, we've aligned our metadata to comply with the Highwire Press [tag schema](https://www.monperrus.net/martin/accurate+bibliographic+metadata+and+google+scholar), following a recommendation from [Google Scholar](https://scholar.google.com/intl/en/scholar/inclusion.html#indexing) about maximizing site compliance. As an example, that means that each article on our site will include in its header a section that looks something like this:  
 		<meta name="citation_title" content="Another Metadata Post"/>
 	    <meta name="citation_author" content="Brendan Kredell"/>
@@ -41,7 +41,7 @@ The primary impediment to achieving visibility in Google Scholar results is that
 	    <meta name="citation_fulltext_html_url" content="https://www.mediapolisjournal.com/test/?p=8308"/>
 Once we've implemented this system, we should be able to request that Google Scholar parse our site, and if everything works as expected, we would then begin to see *Mediapolis* articles appear in Google search results.
 
-### Database Indexing
+#### Database Indexing
 Separately from Google Scholar, the issue of database visibility and digital object identifiers (DOI) are intertwined. Indices like Crossref and Directory of Open Access Journals (DOAJ) are major sources for search engines and databases, so having our articles indexed by those services should provide a significant impact on article visibility. The workflow would look something like this:
 - We publish a new issue, and output a specially formatted file (in XML) that displays the bibliographic information for each record (article) in that issue.
 - We upload that XML file to a DOI registrar (like [Crossref](https://www.crossref.org)), who validates the information and issues a unique DOI for each article. (We would likely also upload this XML file to the DOAJ index, following a similar process.)
